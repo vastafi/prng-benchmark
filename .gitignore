@@ -6,3 +6,5 @@ venv/
 .idea/
 *.xlsm
 ~$*
+_quality_later/
+_to_delete/

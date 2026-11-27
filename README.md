@@ -105,4 +105,3 @@ Lista poate fi nouă pentru alte versiuni de limbaj: seed-urile sunt reproductib
 ## Unelte suplimentare
 
 - `tools/collect_env.sh [DEST]`: scrie versiunile uneltelor în `environment/<limbaj>.txt` (implicit `environment/`, în proiect).
-- `tools/quality_tests.py out [--sample 5] [--lang excel] [--csv quality.csv]` (necesită numpy): teste pe perechi (df=99) și tripleți (df=999), autocorelație la întârzierile 1..8 și suprapunerea seriilor între repetări. La un generator bun, `frac_p_lt_01_*` ≈ 0,01 și `overlap` = 0. Pe 3–5 repetări, valorile 0,2–0,4 pot fi întâmplare: crește `--sample`.
