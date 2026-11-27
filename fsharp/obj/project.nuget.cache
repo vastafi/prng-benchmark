@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "S8qnfTqdPn/7poJySnQWQU6widqwS0CbRWJpph8hjVmyq5alJkEJy8kv3/6gqlc9vi26Nolk98BXadpk1eCu8w==",
+  "success": true,
+  "projectFilePath": "/Users/astafivalentina/PycharmProjects/prng-benchmark/fsharp/RngBench.fsproj",
+  "expectedPackageFiles": [
+    "/Users/astafivalentina/.nuget/packages/fsharp.core/8.0.200/fsharp.core.8.0.200.nupkg.sha512"
+  ],
+  "logs": []
+}

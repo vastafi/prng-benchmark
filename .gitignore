@@ -1,0 +1,8 @@
+out/
+excel_test/
+run.log
+build/
+venv/
+.idea/
+*.xlsm
+~$*

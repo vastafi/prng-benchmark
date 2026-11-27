@@ -1,0 +1,14 @@
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/bin/Release/net8.0/RngBench
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/bin/Release/net8.0/RngBench.deps.json
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/bin/Release/net8.0/RngBench.runtimeconfig.json
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/bin/Release/net8.0/RngBench.dll
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/bin/Release/net8.0/RngBench.pdb
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/obj/Release/net8.0/RngBench.GeneratedMSBuildEditorConfig.editorconfig
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/obj/Release/net8.0/RngBench.AssemblyInfoInputs.cache
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/obj/Release/net8.0/RngBench.AssemblyInfo.cs
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/obj/Release/net8.0/RngBench.csproj.CoreCompileInputs.cache
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/obj/Release/net8.0/RngBench.dll
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/obj/Release/net8.0/refint/RngBench.dll
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/obj/Release/net8.0/RngBench.pdb
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/obj/Release/net8.0/RngBench.genruntimeconfig.cache
+/Users/astafivalentina/PycharmProjects/prng-benchmark/csharp/obj/Release/net8.0/ref/RngBench.dll
