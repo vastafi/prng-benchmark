@@ -2,6 +2,10 @@
 
  **50 de repetări**, fiecare cu **4.000.000 de cifre întregi în {0..9}** (4.000.000 = 2000 × 2000), cu cât mai multe metode (PRNG-uri și surse criptografice).
 
+## Datele generate
+
+Datele (128 de metode + π, 50 × 4.000.000 de cifre fiecare) sunt în repo-ul separat https://github.com/vastafi/prng-benchmark-data, ca arhive în release-ul v1.0: https://github.com/vastafi/prng-benchmark-data/releases/tag/v1.0
+
 ## Ce rulezi
 
 ```bash
@@ -10,7 +14,7 @@
 python3 tools/pi_blocks.py --source mit    # cifrele lui π (50 × 4.000.000), ~25 s
 python3 tools/validate.py out              # verifică fișierele (PRNG: 4.000.000; folderul pi: 4.000.000)
 python3 tools/find_identical.py out        # metode cu rezultate identice
-tools/pack_langs.sh out ../rng-benchmark-data --delete-after-verify <limbaj>   # împachetare gzip verificată
+tools/pack_langs.sh out ../prng-benchmark-data --delete-after-verify <limbaj>   # împachetare gzip verificată
 ```
 
 Nu pune nicio variabilă (`N=`, `REPS=`) pentru rularea finală; valorile implicite sunt cele corecte (N=4000000, REPS=50). `N=20000 REPS=3 ./run_all.sh <limbaj>` e doar testul rapid, iar după el șterge `out/`.
@@ -54,7 +58,7 @@ Ordinea la Excel: matricea 2000×2000 citită pe rânduri (Excel are doar 1.048.
 
 ## Starea datelor (generate și validate)
 
-Generate pe un MacBook (arm64, macOS) și validate cu `tools/validate.py`: **128 de metode în 16 limbaje/aplicații + π**, fiecare cu 50 de fișiere × 4.000.000 de cifre, 0 erori de structură.
+Generate pe un MacBook (arm64, macOS) și validate cu `tools/validate.py`: **128 de metode în 17 limbaje/aplicații + π**, fiecare cu 50 de fișiere × 4.000.000 de cifre, 0 erori de structură.
 
 | Limbaj | Metode | Limbaj | Metode |
 |---|---|---|---|
