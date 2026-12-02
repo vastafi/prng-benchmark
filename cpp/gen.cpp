@@ -31,6 +31,16 @@ static void random_device_uid(uint64_t, Buf &b) {
     for (auto &x : b) x = (uint8_t)d(rd);
 }
 
+// minstd_rand are perioada 2^31-2; seed-urile 1..50 dau serii care se suprapun (verificat pe date).
+// Pozitiile de start se distanteaza egal in ciclu: seed = 48271^(rep*floor((m-1)/50)) mod m.
+static void minstd_spread(uint64_t rep, Buf &b) {
+    const uint64_t m = 2147483647ULL;
+    const uint64_t step = (m - 1) / 50;
+    // rep 1..50: rep*step (ca in v1.0); rep 51..: la jumatatea dintre pozitiile existente
+    uint64_t e = rep <= 50 ? rep * step : (rep - 50) * step + step / 2, s = 1, base = 48271;
+    while (e) { if (e & 1) s = s * base % m; base = base * base % m; e >>= 1; }
+    uid<std::minstd_rand>(s, b);
+}
 struct M { std::string name; bool seeded; std::function<void(uint64_t, Buf &)> fn; };
 
 int main() {
@@ -41,7 +51,7 @@ int main() {
     std::vector<M> ms = {
         {"mt19937_uid", true, uid<std::mt19937>},
         {"mt19937_64_uid", true, uid<std::mt19937_64>},
-        {"minstd_rand_uid", true, uid<std::minstd_rand>},
+        {"minstd_rand_uid", true, minstd_spread},
         {"ranlux48_uid", true, uid<std::ranlux48>},
         {"knuth_b_uid", true, uid<std::knuth_b>},
         {"mt19937_modulo", true, modulo<std::mt19937>},
@@ -52,7 +62,9 @@ int main() {
     tf << "lang,method,rep,seed,seconds\n";
     Buf b(N);
     std::string line(N + 1, '\n');
+    const char *only = getenv("ONLY");
     for (auto &m : ms) {
+        if (only && (std::string(",") + only + ",").find("," + m.name + ",") == std::string::npos) continue;
         std::filesystem::create_directories(dir / m.name);
         for (int rep = 1; rep <= REPS; rep++) {
             auto t0 = std::chrono::steady_clock::now();

@@ -46,7 +46,7 @@ Do[
   Do[
     {dt, x} = AbsoluteTiming[f[rep]];
     If[Length[x] != nn || Min[x] < 0 || Max[x] > 9, Print["EROARE ", name, " rep ", rep]; Abort[]];
-    file = OpenWrite[FileNameJoin[{dir, "rep_" <> IntegerString[rep, 10, 2] <> ".txt"}], BinaryFormat -> True];
+    file = OpenWrite[FileNameJoin[{dir, "rep_" <> StringPadLeft[ToString[rep], 2, "0"] <> ".txt"}], BinaryFormat -> True];
     BinaryWrite[file, x + 48];            (* cifra d -> codul ASCII 48 + d *)
     Close[file];
     WriteString[tf, StringRiffle[{"mathematica", name, ToString[rep], If[isSeeded, ToString[rep], "NA"],

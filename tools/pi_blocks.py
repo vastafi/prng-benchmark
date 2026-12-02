@@ -6,7 +6,7 @@ Ieșire (același contract ca generatoarele): out/pi/pi_decimals/rep_01.txt ... 
 plus out/pi/blocks.csv (rep, prima/ultima poziție, sha256, sursă).
 
 Surse (--source):
-  mit         descarcă DOAR începutul din pi-billion.txt (HTTP Range, ~200 MB pentru 50x4M):
+  mit         descarcă DOAR începutul din pi-billion.txt (HTTP Range pe bucăți de 8 MB, cu reluare; descarcă doar de la --offset încolo):
               https://stuff.mit.edu/afs/sipb/contrib/pi/pi-billion.txt   (1.000.000.001 cifre, cu "3" în față)
   file        fișier local text (--file); ignoră tot ce nu e cifră; primul "3" se sare (vezi --keep-integer)
   pidelivery  API Google https://api.pi.delivery/v1/pi (cerere cu start/numberOfDigits; lent pentru 50M: ~mii de cereri)
@@ -18,7 +18,7 @@ Exemple:
   python3 tools/pi_blocks.py --source file --file pi-billion.txt --offset 0
   python3 tools/pi_blocks.py --source compute --blocks 2 --n 100000   # test mic
 """
-import argparse, hashlib, json, math, os, random, sys, urllib.request
+import argparse, hashlib, json, math, os, random, socket, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 MIT_URL = "https://stuff.mit.edu/afs/sipb/contrib/pi/pi-billion.txt"
@@ -41,11 +41,43 @@ def get(url, rng=None):
         return r.read()
 
 
+CHUNK = 8 << 20                                           # 8 MB pe cerere Range
+
+
 def from_mit():
-    data = get(MIT_URL, f"bytes=0-{need + 1}")           # "3." + zecimale
-    s = data.decode("ascii")
-    assert s.startswith("3."), "format neașteptat"
-    return s[2:2 + need]
+    """Descarcă DOAR zecimalele base+1..need, pe bucăți de 8 MB, cu reluare și cache pe disc.
+
+    Fișierul MIT = "3." + zecimale, deci zecimala i (de la 1) e la octetul i+1.
+    Dacă descărcarea se întrerupe, la rerulare continuă de unde a rămas (fișierul .part).
+    """
+    first, last = base + 2, need + 1                      # octeți inclusivi
+    total = last - first + 1
+    cache = Path(a.out) / "pi" / f"mit_{base + 1}_{need}.part"
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    have = cache.stat().st_size if cache.exists() else 0
+    if have > total:
+        cache.unlink(); have = 0
+    with open(cache, "ab") as f:
+        while have < total:
+            lo = first + have
+            hi = min(lo + CHUNK - 1, last)
+            for attempt in range(1, 9):
+                try:
+                    data = get(MIT_URL, f"bytes={lo}-{hi}")
+                    if len(data) != hi - lo + 1:
+                        raise IOError(f"primit {len(data)} octeți în loc de {hi - lo + 1} (serverul ignoră Range?)")
+                    break
+                except (socket.timeout, urllib.error.URLError, ConnectionError, IOError) as e:
+                    if "CERTIFICATE_VERIFY_FAILED" in str(e):
+                        raise                             # problemă de configurare, nu de rețea
+                    wait = min(60, 2 ** attempt)
+                    print(f"  eroare la {lo}-{hi} ({e}); reîncerc în {wait}s [{attempt}/8]", file=sys.stderr)
+                    time.sleep(wait)
+            else:
+                sys.exit(f"Descărcarea a eșuat la octetul {lo}. Rulează din nou comanda: continuă din {cache}.")
+            f.write(data); f.flush(); have += len(data)
+            print(f"  mit {have / 1e6:.0f}/{total / 1e6:.0f} MB", file=sys.stderr)
+    return cache.read_bytes().decode("ascii")
 
 def from_file():
     keep_int = not a.keep_integer
@@ -96,18 +128,19 @@ def from_compute():
     return str(pi)[1:1 + need]                             # sare "3"
 
 
+base = a.offset if a.source == "mit" else 0                # s[0] = zecimala base+1
 s = {"mit": from_mit, "file": from_file, "pidelivery": from_api, "compute": from_compute}[a.source]()
-if len(s) < need or not s.isdigit():
-    sys.exit(f"Am primit {len(s)} cifre, necesare {need}.")
-print(f"{need} zecimale obținute din '{a.source}'. Început: 3.{s[:20]}", file=sys.stderr)
+if len(s) < need - base or not s.isdigit():
+    sys.exit(f"Am primit {len(s)} cifre, necesare {need - base}.")
+print(f"Zecimalele {base + 1}..{need} obținute din '{a.source}'. Început: {s[:20]}", file=sys.stderr)
 
 if not a.no_verify:                                       # verificare încrucișată cu un API independent
     rnd = random.Random(314159)
     bad = 0
-    positions = [0] + [rnd.randrange(0, need - 100) for _ in range(19)]
+    positions = [base] + [rnd.randrange(base, need - 100) for _ in range(19)]
     for p in positions:
         ref = json.loads(get(API.format(s=p + 1, n=100)))["content"]   # start=0 e cifra "3"; zecimala 1 = start 1
-        if ref != s[p:p + 100]: bad += 1; print(f"  DIFERIT la zecimala {p + 1}", file=sys.stderr)
+        if ref != s[p - base:p - base + 100]: bad += 1; print(f"  DIFERIT la zecimala {p + 1}", file=sys.stderr)
     print(f"Verificare vs pi.delivery: {len(positions) - bad}/{len(positions)} poziții identice", file=sys.stderr)
     if bad: sys.exit("Verificarea a eșuat.")
 
@@ -117,7 +150,7 @@ with open(Path(a.out) / "pi" / "blocks.csv", "w") as bf:
     bf.write("rep,first_decimal,last_decimal,sha256,source\n")
     for k in range(1, a.blocks + 1):
         lo = a.offset + (k - 1) * a.n
-        blk = s[lo:lo + a.n]
+        blk = s[lo - base:lo - base + a.n]
         (d / f"rep_{k:02d}.txt").write_text(blk)
         bf.write(f"{k},{lo + 1},{lo + a.n},{hashlib.sha256(blk.encode()).hexdigest()},{a.source}\n")
 print(f"Scris {a.blocks} fișiere în {d}")

@@ -1,0 +1,129 @@
+lang,metoda,familie,perioada,P_div_200M,status,E_perechi_suprapuse_aleator,suprapunere_seed_1_50,nota
+php,lcg_value_floor,PHP lcg_value,~2^61 (2.3e18),1.15e+10,OK,4.26e-09,,LCG combinat L'Ecuyer
+mathematica,randominteger_unseeded,Mathematica ExtendedCA (implicit),nedocumentata,,NEDOCUMENTAT,,,automat celular; Wolfram nu publica perioada
+csharp,random_nextbytes_reject,".NET Random (subtractiv, cu seed)",>=2^55 (aprox),1.8e+08,OK,2.72e-07,,"Knuth subtractiv, necesita verificare"
+go,mathrandv2_chacha8_intn,ChaCha,>=2^70,5e+12,OK,9.8e-12,,"flux cifru, practic fara ciclu"
+rust,getrandom_reject,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+javascript,crypto_randomFillSync_reject,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+r,sample_int_Wichmann_Hill,Wichmann-Hill,6.95e12,3.48e+04,OK,0.00141,,"sub 1e12 nu e depasit, dar margine mica"
+python,np_sfc64_integers,SFC,"sfc64 >=2^64; sfc32 medie 2^95, minim 2^32",5e+10,OK,9.8e-10,,
+go,mathrandv2_pcg_intn,PCG,2^64..2^128,9e+10,OK,5.44e-10,,
+excel,formula_int_rand,Excel RAND() (MT19937?),2^19937-1 (nevalidat),foarte mare,OK,0,,"Microsoft indica Mersenne Twister, nevalidat de noi"
+ruby,random_urandom_bytes_reject,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+python,np_default_rng_integers,PCG,2^64..2^128,9e+10,OK,5.44e-10,,
+php,randomizer_xoshiro,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+python,secrets_randbelow,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+csharp,random_shared_next,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+julia,xoshiro_floor,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+cpp,mt19937_canonical_floor,MT19937,2^19937-1,foarte mare,OK,0,,
+python,np_philox_integers,Philox,2^256 (contor),5e+68,OK,9.8e-68,,
+perl,rand_int_scaled,drand48 (Perl),2^48 = 2.8e14,1.41e+06,OK,3.48e-05,,
+perl,rand_floor,drand48 (Perl),2^48 = 2.8e14,1.41e+06,OK,3.48e-05,,
+java,securerandom_seeded_sha1prng,"SHA1PRNG (Java, cu seed)","nedefinita (lant hash, stare 160 biti)",,N/A-CSPRNG,,,
+php,randomizer_pcg64,PCG,2^64..2^128,9e+10,OK,5.44e-10,,
+cpp,random_device_uid,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+cpp,knuth_b_uid,Knuth-B (minstd amestecat),"~2^31 (minstd amestecat, nedocumentat exact)",10.5,RISC,4.67,,acelasi ordin ca minstd
+c,rand_scaled,libc rand(),"2^31-2 = 2.1e9 (Park-Miller, macOS)",10.7,RISC,4.56,"exact: 0 perechi (L=4M), 1 (L=6.4M)",rulat pe macOS arm64
+excel,formula_trunc_rand,Excel RAND() (MT19937?),2^19937-1 (nevalidat),foarte mare,OK,0,,"Microsoft indica Mersenne Twister, nevalidat de noi"
+python,urandom_rejection,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+javascript,crypto_randomBytes_reject,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+excel,formula_randbetween_array,Excel RAND() (MT19937?),2^19937-1 (nevalidat),foarte mare,OK,0,,"Microsoft indica Mersenne Twister, nevalidat de noi"
+go,mathrandv2_global_intn,ChaCha,>=2^70,5e+12,OK,9.8e-12,,"flux cifru, practic fara ciclu"
+c,xoshiro256ss_lemire,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+go,cryptorand_int,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+php,random_int_fn,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+python,secrets_systemrandom_randint,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+excel,formula_randbetween,Excel RAND() (MT19937?),2^19937-1 (nevalidat),foarte mare,OK,0,,"Microsoft indica Mersenne Twister, nevalidat de noi"
+java,math_random_floor,java.util.Random (LCG 48),2^48,1.41e+06,OK,3.48e-05,,
+java,l64x128mixrandom_nextInt,SplitMix64 / LXM,2^64 .. 2^192-2^64,9e+10,OK,5.44e-10,,
+javascript,mulberry32_floor,Mulberry32,2^32 = 4.29e9,21.5,RISC,2.28,"exact: 0 perechi, distanta minima 48.5M","stare 32 biti, contor"
+csharp,rng_getint32,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+rust,pcg64mcg,PCG,2^64..2^128,9e+10,OK,5.44e-10,,
+r,sample_int_L_Ecuyer_CMRG,L'Ecuyer-CMRG,2^191,1.5e+49,OK,3.27e-48,,
+mathematica,floor_randomreal,Mathematica ExtendedCA (implicit),nedocumentata,,NEDOCUMENTAT,,,automat celular; Wolfram nu publica perioada
+javascript,sfc32_floor,SFC,"sfc64 >=2^64; sfc32 medie 2^95, minim 2^32",5e+10,OK,9.8e-10,,"sfc32: minim 2^32 dar stare initiala aleatoare, medie 2^95"
+python,np_choice,PCG,2^64..2^128,9e+10,OK,5.44e-10,,
+r,sample_int_Super_Duper,Super-Duper,~4.6e18,2.3e+10,OK,2.13e-09,,
+julia,mt_rand_range,MT19937,2^19937-1,foarte mare,OK,0,,
+go,mathrand_float64_floor,Go math/rand v1 (ALFG?),">2^63 (ALFG, nevalidat)",4.6e+10,OK,1.07e-09,,
+php,random_bytes_reject,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+java,random_nextDouble_floor,java.util.Random (LCG 48),2^48,1.41e+06,OK,3.48e-05,,
+javascript,xoshiro128ss_floor,xoshiro128** / xorshift128+,2^128-1,1.7e+30,OK,2.88e-29,,
+python,random_randint,MT19937,2^19937-1,foarte mare,OK,0,,
+python,random_randrange,MT19937,2^19937-1,foarte mare,OK,0,,
+ruby,securerandom_number,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+c,pcg32_lemire,PCG,2^64,9e+10,OK,5.44e-10,,
+python,np_floor_random,PCG,2^64..2^128,9e+10,OK,5.44e-10,,
+julia,xoshiro_rand_range,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+julia,xoshiro_1_10_minus1,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+julia,xoshiro_loop,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+rust,thread_rng,ChaCha,>=2^70,5e+12,OK,9.8e-12,,"flux cifru, practic fara ciclu"
+r,sample_int_Knuth_TAOCP,Knuth-TAOCP,2^129-1,3.4e+30,OK,1.44e-29,,
+csharp,rng_getbytes_reject,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+java,random_ints_stream,java.util.Random (LCG 48),2^48,1.41e+06,OK,3.48e-05,,
+java,random_nextInt,java.util.Random (LCG 48),2^48,1.41e+06,OK,3.48e-05,,
+cpp,minstd_rand_uid,minstd (Park-Miller),2^31-2 = 2.1e9,10.7,RISC,4.56,"exact: 5 perechi (L=4M), 6 (L=6.4M)",std::minstd_rand
+php,mt_rand_fn,MT19937,2^19937-1,foarte mare,OK,0,,
+php,rand_fn,MT19937,2^19937-1,foarte mare,OK,0,,
+cpp,mt19937_modulo,MT19937,2^19937-1,foarte mare,OK,0,,
+php,randomizer_mt19937,MT19937,2^19937-1,foarte mare,OK,0,,
+excel,vba_wsf_randbetween,Excel RAND() (MT19937?),2^19937-1 (nevalidat),foarte mare,OK,0,,"Microsoft indica Mersenne Twister, nevalidat de noi"
+java,threadlocalrandom_nextInt,SplitMix64 / LXM,2^64 .. 2^192-2^64,9e+10,OK,5.44e-10,,
+rust,random_f64_floor,ChaCha,>=2^70,5e+12,OK,9.8e-12,,"flux cifru, practic fara ciclu"
+mathematica,randominteger_mersennetwister,MT19937,2^19937-1,foarte mare,OK,0,,
+javascript,crypto_getRandomValues_reject,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+octave,randi_seed,Octave rand('seed') (RANLIB?),"~2.3e18 (RANLIB, nevalidat)",1.15e+10,OK,4.26e-09,,
+octave,floor_rand_seed,Octave rand('seed') (RANLIB?),"~2.3e18 (RANLIB, nevalidat)",1.15e+10,OK,4.26e-09,,
+php,randomizer_secure,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+perl,urandom_rejection,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+mathematica,randominteger_rule30ca,Mathematica Rule30 CA,nedocumentata,,NEDOCUMENTAT,,,automat celular Rule 30; perioada nepublicata
+mathematica,randominteger_legacy,Mathematica Rule30 CA,nedocumentata,,NEDOCUMENTAT,,,automat celular Rule 30; perioada nepublicata
+r,sample_rounding,MT19937,2^19937-1,foarte mare,OK,0,,
+r,runif_min_max,MT19937,2^19937-1,foarte mare,OK,0,,
+r,runif_floor,MT19937,2^19937-1,foarte mare,OK,0,,
+rust,xoshiro256pp,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+rust,smallrng,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+fsharp,random_shared_next,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+javascript,math_random_floor,xoshiro128** / xorshift128+,2^128-1,1.7e+30,OK,2.88e-29,,
+java,xoshiro256plusplus_nextInt,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+excel,formula_int_randarray_float,Excel RAND() (MT19937?),2^19937-1 (nevalidat),foarte mare,OK,0,,"Microsoft indica Mersenne Twister, nevalidat de noi"
+go,cryptorand_read_reject,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+julia,randdevice,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+c,urandom_rejection,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+rust,chacha20,ChaCha,>=2^70,5e+12,OK,9.8e-12,,"flux cifru, practic fara ciclu"
+ruby,random_new_bytes_reject,MT19937,2^19937-1,foarte mare,OK,0,,
+java,securerandom_nextInt,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+excel,vba_evaluate_randarray,Excel RAND() (MT19937?),2^19937-1 (nevalidat),foarte mare,OK,0,,"Microsoft indica Mersenne Twister, nevalidat de noi"
+excel,formula_randarray_int,Excel RAND() (MT19937?),2^19937-1 (nevalidat),foarte mare,OK,0,,"Microsoft indica Mersenne Twister, nevalidat de noi"
+java,splittablerandom_nextInt,SplitMix64 / LXM,2^64 .. 2^192-2^64,9e+10,OK,5.44e-10,,
+python,np_mt19937_integers,MT19937,2^19937-1,foarte mare,OK,0,,
+python,np_randomstate_randint,MT19937,2^19937-1,foarte mare,OK,0,,
+ruby,random_new_rand,MT19937,2^19937-1,foarte mare,OK,0,,
+ruby,kernel_srand_rand,MT19937,2^19937-1,foarte mare,OK,0,,
+cpp,mt19937_uid,MT19937,2^19937-1,foarte mare,OK,0,,
+julia,default_rng,xoshiro256**/++,2^256-1,5e+61,OK,9.8e-61,,
+go,mathrand_intn,Go math/rand v1 (ALFG?),">2^63 (ALFG, nevalidat)",4.6e+10,OK,1.07e-09,,
+c,rand_mod,libc rand(),"2^31-2 = 2.1e9 (Park-Miller, macOS)",10.7,RISC,4.56,"exact: 0 perechi (L=4M), 1 (L=6.4M)",rulat pe macOS arm64
+mathematica,randomchoice_range,Mathematica ExtendedCA (implicit),nedocumentata,,NEDOCUMENTAT,,,automat celular; Wolfram nu publica perioada
+mathematica,randominteger_extendedca,Mathematica ExtendedCA (implicit),nedocumentata,,NEDOCUMENTAT,,,automat celular; Wolfram nu publica perioada
+cpp,mt19937_64_uid,MT19937-64,2^19937-1,foarte mare,OK,0,,
+fsharp,random_next_array_init,".NET Random (subtractiv, cu seed)",>=2^55 (aprox),1.8e+08,OK,2.72e-07,,"Knuth subtractiv, necesita verificare"
+fsharp,random_next_seq,".NET Random (subtractiv, cu seed)",>=2^55 (aprox),1.8e+08,OK,2.72e-07,,"Knuth subtractiv, necesita verificare"
+csharp,random_next,".NET Random (subtractiv, cu seed)",>=2^55 (aprox),1.8e+08,OK,2.72e-07,,"Knuth subtractiv, necesita verificare"
+csharp,random_nextdouble_floor,".NET Random (subtractiv, cu seed)",>=2^55 (aprox),1.8e+08,OK,2.72e-07,,"Knuth subtractiv, necesita verificare"
+csharp,linq_random_next,".NET Random (subtractiv, cu seed)",>=2^55 (aprox),1.8e+08,OK,2.72e-07,,"Knuth subtractiv, necesita verificare"
+python,random_floor,MT19937,2^19937-1,foarte mare,OK,0,,
+octave,floor_rand_twister,MT19937,2^19937-1,foarte mare,OK,0,,
+octave,randi_twister,MT19937,2^19937-1,foarte mare,OK,0,,
+python,random_choices,MT19937,2^19937-1,foarte mare,OK,0,,
+rust,stdrng_chacha12,ChaCha,>=2^70,5e+12,OK,9.8e-12,,"flux cifru, practic fara ciclu"
+c,random_mod,libc random() (aditiv),~16*(2^31-1) = 3.4e10,172,RISC,0.285,,"aditiv BSD, rulat pe macOS"
+fsharp,rng_getint32,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+r,sample_int_Knuth_TAOCP_2002,Knuth-TAOCP-2002,2^129-1,3.4e+30,OK,1.44e-29,,
+javascript,crypto_randomInt,CSPRNG / entropie OS,fara perioada (entropie OS),,N/A-CSPRNG,,,nu e generator cu stare deterministica
+r,sample_int_Mersenne_Twister,MT19937,2^19937-1,foarte mare,OK,0,,
+r,sample_vec,MT19937,2^19937-1,foarte mare,OK,0,,
+cpp,ranlux48_uid,RANLUX48,~1e171,5e+162,OK,9.8e-162,,
+mathematica,randominteger_congruential,Mathematica congruential,"nedocumentata (LCG, parametri de verificat)",,NEDOCUMENTAT,,,limita de calitate si in testele statistice
+excel,vba_rnd_int,VBA Rnd (LCG 24),2^24 = 1.68e7,0.0839,SUB-200M,584,certa: 50 repetari = 11.9 cicluri,LCG pe 24 biti
+r,sample_int_Marsaglia_Multicarry,Marsaglia-Multicarry,>2^60,6e+09,OK,8.17e-09,,documentatia R

@@ -18,7 +18,7 @@ for ld in sorted(p for p in Path(a.root).iterdir() if p.is_dir()):
     nn = a.pi_n if ld.name == "pi" else a.n
     for md in sorted(p for p in ld.iterdir() if p.is_dir()):
         errs, chis = [], []
-        files = sorted(md.glob("rep_*.txt"))
+        files = sorted(md.glob("rep_*.txt"), key=lambda f: int(f.stem.split("_")[1]))
         if [f.name for f in files] != [f"rep_{i:02d}.txt" for i in range(1, a.reps + 1)]: errs.append(f"fisiere={len(files)}")
         lines = [f.read_bytes() for f in files]
         for i, ln in enumerate(lines, 1):

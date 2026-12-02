@@ -1,4 +1,6 @@
 out/
+_old_data/
+out_lot2/
 excel_test/
 run.log
 build/
@@ -8,3 +10,12 @@ venv/
 ~$*
 _quality_later/
 _to_delete/
+out_minstd/
+out_lot2_pi/
+validation/
+validation_v2/
+GENERATORS.md
+out_lot2_backup_rand_overlap/
+out_lot2_mathfix/
+out_lot2_backup_math_seedmod64/
+out_lot2_minstd/

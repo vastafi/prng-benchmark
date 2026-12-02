@@ -26,7 +26,7 @@ Nu pune nicio variabilă (`N=`, `REPS=`) pentru rularea finală; valorile implic
 | Repetări | 50 |
 | Valori / repetare | 4.000.000 (`N`) |
 | Interval | întregi 0..9 |
-| Seed (la metodele care au) | numărul repetării, 1..50; fără seed → `NA` |
+| Seed (la metodele care au) | numărul repetării, 1..50; fără seed → `NA`. Excepție: `cpp/minstd_rand_uid` (vezi „Perioada generatoarelor”) |
 | Ieșire | `out/<limbaj>/<metoda>/rep_01.txt … rep_50.txt` |
 | Un fișier | exact 4.000.000 de caractere `0`–`9` lipite, fără newline (4.000.000 octeți) |
 | Timpi | `out/<limbaj>/timings.csv` (`lang,method,rep,seed,seconds`), doar timpul de generare |
@@ -109,3 +109,21 @@ Lista poate fi nouă pentru alte versiuni de limbaj: seed-urile sunt reproductib
 ## Unelte suplimentare
 
 - `tools/collect_env.sh [DEST]`: scrie versiunile uneltelor în `environment/<limbaj>.txt` (implicit `environment/`, în proiect).
+
+## Documentație
+
+`GENERATORS.md` descrie fiecare limbaj și fiecare metodă (familie de generator, perioadă, cum se obține cifra) și include codul sursă. Se regenerează cu `python3 tools/make_generators_doc.py`.
+
+## Perioada generatoarelor
+
+Fiecare metodă consumă 200 de milioane de cifre (50 × 4.000.000), deci perioada generatorului trebuie să fie clar peste această valoare, iar repetările să nu se suprapună.
+Pe cele 128 de metode cu generator:
+
+- **Sub 200M:** doar `excel/vba_rnd_int` (VBA `Rnd`, 2^24 ≈ 1,7·10^7; cele 50 de repetări parcurg ≈ 12 cicluri). E păstrat ca defect documentat.
+- **Perioadă 10^9–10^10 (`minstd`, `libc rand()`/`random()` pe macOS, `knuth_b`, `mulberry32`):** am căutat suprapuneri pe date (ferestre de 18 cifre între toate cele 50 de repetări). Doar `cpp/minstd_rand_uid` cu seed 1..50 se suprapunea (6 perechi, 0,4–3,2M cifre comune); celelalte nu.
+  `minstd_rand_uid` a fost regenerat cu seed-uri distanțate egal în ciclu: `seed = 48271^(rep·⌊(m−1)/50⌋) mod m`, `m = 2^31−1` (0 suprapuneri după regenerare). Coloana `seed` din `timings` rămâne numărul repetării.
+- **Perioadă nedocumentată:** 7 metode Mathematica (ExtendedCA, Rule30CA, congruential).
+- **Fără perioadă:** 24 de metode CSPRNG / entropie OS.
+- Restul: perioade de la 6,9·10^12 în sus.
+
+Tabelul complet (perioadă, status, suprapuneri) e în `_quality_later/perioade.csv`, generat de `perioade.py`; verificarea pe date: `_quality_later/overlap_check.py`.
