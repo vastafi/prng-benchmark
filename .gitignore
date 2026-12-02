@@ -19,3 +19,8 @@ out_lot2_backup_rand_overlap/
 out_lot2_mathfix/
 out_lot2_backup_math_seedmod64/
 out_lot2_minstd/
+out_minstd_mac/
+out_mm/
+out_lot2_pi/
+validation_v2/runs/
+__pycache__/

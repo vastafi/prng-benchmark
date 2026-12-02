@@ -114,6 +114,10 @@ Lista poate fi nouă pentru alte versiuni de limbaj: seed-urile sunt reproductib
 
 `GENERATORS.md` descrie fiecare limbaj și fiecare metodă (familie de generator, perioadă, cum se obține cifra) și include codul sursă. Se regenerează cu `python3 tools/make_generators_doc.py`.
 
+## Reproductibilitate
+
+Seed-urile sunt reproductibile doar pe aceeași platformă și versiune de bibliotecă: `rand()` (macOS vs glibc) și `std::uniform_int_distribution` (libc++ vs libstdc++) dau cifre diferite pentru același seed. Datele publicate sunt generate pe macOS (Apple clang). Verificare: `OUT=/tmp/chk REPS=3 ./run_all.sh` apoi `python3 tools/check_reproducible.py /tmp/chk ../rng-benchmark-data --reps 3`. Rezultat pe Mac: 85 de metode cu seed identice; cele 33 fără seed nu se compară.
+
 ## Perioada generatoarelor
 
 Fiecare metodă consumă 200 de milioane de cifre (50 × 4.000.000), deci perioada generatorului trebuie să fie clar peste această valoare, iar repetările să nu se suprapună.
